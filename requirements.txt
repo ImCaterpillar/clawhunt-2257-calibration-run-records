@@ -1,0 +1,9 @@
+alembic==1.20.1
+boto3==1.44.17
+fastapi==0.165.0
+httpx==0.29.0
+psycopg[binary]==3.3.9
+pyarrow==25.0.1
+pytest==9.2.0
+SQLAlchemy==2.0.58
+uvicorn==0.55.0

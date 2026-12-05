@@ -1,0 +1,13 @@
+{
+  "s3_version": "version 30GB 4.56 604d3910123912cf3e0e4208b0bd38f117373fa7 darwin arm64",
+  "tls_verified": true,
+  "signed_get_status": 200,
+  "unsigned_get_status": 403,
+  "lifetime_seconds": 3600,
+  "audit_count_before": 0,
+  "audit_count_after": 1,
+  "report_sha256": "bc2cc8d66b5bb636ab87b29578cb4bea8da4d8d2a4fecdbc957ccff35cf9b380",
+  "audit_fields": [
+    "expires_after_seconds"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "Rules": [
+    {
+      "ID": "calibration-artifacts-expire-after-180-days",
+      "Status": "Enabled",
+      "Filter": {"Prefix": "calibration-artifacts/"},
+      "Expiration": {"Days": 180}
+    }
+  ]
+}

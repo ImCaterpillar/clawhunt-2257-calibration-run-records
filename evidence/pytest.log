@@ -1,0 +1,72 @@
+postgres (PostgreSQL) 16.2
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/cal-run-proof-cwe0hrao/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... Asia/Shanghai
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+
+Sync to disk skipped.
+The data directory might become corrupt if the operating system crashes.
+
+Success. You can now start the database server using:
+
+    'pg_ctl' -D /tmp/cal-run-proof-cwe0hrao/data -l logfile start
+
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- <local-proof>/venv/bin/python
+rootdir: <local-proof>/candidate
+plugins: anyio-4.16.0
+collecting ... collected 15 items
+
+test_cal_run.py::test_pipeline_requires_service_token_before_payload 
+For enterprise users, please visit https://seaweedfs.com for the SeaweedFS Enterprise Edition,
+which has advanced features, including data recovery, self-healing storage, customizable erasure coding, EC vacuum and repair, etc.
+no token, wrong token and human bearer: HTTP 401 before parsing; no database/object writes
+PASSED
+test_cal_run.py::test_private_s3_download_one_committed_audit HTTPS native S3 signed GET 200 and unsigned 403; 3600 s; exactly one committed PG audit; sha256 bc2cc8d66b5bb636ab87b29578cb4bea8da4d8d2a4fecdbc957ccff35cf9b380
+PASSED
+test_cal_run.py::test_review_missing_note_http_422_leaves_run_unchanged missing and whitespace-only notes -> HTTP 422; succeeded row unchanged, zero audit writes
+PASSED
+test_cal_run.py::test_supported_review_decisions_persist_once[adopt] PASSED
+test_cal_run.py::test_supported_review_decisions_persist_once[partial] PASSED
+test_cal_run.py::test_supported_review_decisions_persist_once[reject] PASSED
+test_cal_run.py::test_list_kind_status_time_pagination_and_scope PASSED
+test_cal_run.py::test_report_and_metadata_privacy_reject_without_writes unsafe/duplicate reports, raw dataset, missing report, and invalid base64 rejected with zero stored reports or rows
+PASSED
+test_cal_run.py::test_audit_database_failure_withholds_link real audit INSERT failure returns HTTP 503 without releasing the signed link
+PASSED
+test_cal_run.py::test_registered_run_finalizes_and_preserves_shadow_append PASSED
+test_cal_run.py::test_same_run_concurrent_replay_commits_only_one_report_and_record 6 simultaneous same-run HTTP registrations returned one 201 and five idempotent 200, one distinct S3 object
+PASSED
+test_cal_run.py::test_migration_roundtrip_and_declared_fields No new upgrade operations detected.
+No new upgrade operations detected.
+two PostgreSQL/Alembic upgrade/downgrade passes and no schema drift; upstream kept intact
+PASSED
+test_cal_run_handoff.py::test_record_metadata_and_role_contract 
+For enterprise users, please visit https://seaweedfs.com for the SeaweedFS Enterprise Edition,
+which has advanced features, including data recovery, self-healing storage, customizable erasure coding, EC vacuum and repair, etc.
+23 PostgreSQL columns, three JSONB fields, and the four standard S2-IAM roles verified end to end
+PASSED
+test_cal_run_handoff.py::test_two_reviewers_commit_a_single_decision_and_audit Two simultaneous review requests produced one HTTP 200, one HTTP 409, and one committed review audit
+PASSED
+test_cal_run_handoff.py::test_migration_downgrade_preserves_live_records_and_audit No new upgrade operations detected.
+Downgrade with live rows left the revision, calibration run, and download audit intact
+PASSED
+
+=============================== warnings summary ===============================
+../venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <local-proof>/venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: <local-proof>/final-junit.xml -
+======================== 15 passed, 1 warning in 29.43s ========================
