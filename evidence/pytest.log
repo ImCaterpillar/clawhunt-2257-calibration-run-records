@@ -1,10 +1,13 @@
 postgres (PostgreSQL) 16.2
+The files belonging to this database system will be owned by user "local-review".
+This user must also own the server process.
+
 The database cluster will be initialized with locale "C".
 The default text search configuration will be set to "english".
 
 Data page checksums are disabled.
 
-creating directory /tmp/cal-run-proof-cwe0hrao/data ... ok
+creating directory /tmp/cal-run-proof-axosa8pd/data ... ok
 creating subdirectories ... ok
 selecting dynamic shared memory implementation ... posix
 selecting default max_connections ... 100
@@ -19,13 +22,13 @@ The data directory might become corrupt if the operating system crashes.
 
 Success. You can now start the database server using:
 
-    'pg_ctl' -D /tmp/cal-run-proof-cwe0hrao/data -l logfile start
+    '<本机复验目录>/.local/bid-analysis/pg16-runtime-dec03/installation/bin/pg_ctl' -D /tmp/cal-run-proof-axosa8pd/data -l logfile start
 
 ============================= test session starts ==============================
-platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- <local-proof>/venv/bin/python
-rootdir: <local-proof>/candidate
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- <本机复验目录>/.local/bid-analysis/continuation-20261205T1145/2257-independent-audit/venv/bin/python
+rootdir: .
 plugins: anyio-4.16.0
-collecting ... collected 15 items
+collecting ... collected 18 items
 
 test_cal_run.py::test_pipeline_requires_service_token_before_payload 
 For enterprise users, please visit https://seaweedfs.com for the SeaweedFS Enterprise Edition,
@@ -61,12 +64,19 @@ PASSED
 test_cal_run_handoff.py::test_migration_downgrade_preserves_live_records_and_audit No new upgrade operations detected.
 Downgrade with live rows left the revision, calibration run, and download audit intact
 PASSED
+test_portable_review.py::test_portable_post_without_service_token_returns_401 PASSED
+test_portable_review.py::test_portable_review_without_note_returns_422 PASSED
+test_portable_review.py::test_portable_report_applies_one_audit_insert PASSED
 
 =============================== warnings summary ===============================
-../venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
-  <local-proof>/venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+../../2257-independent-audit/venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <本机复验目录>/.local/bid-analysis/continuation-20261205T1145/2257-independent-audit/venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
     from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
 
+../../2257-independent-audit/venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <本机复验目录>/.local/bid-analysis/continuation-20261205T1145/2257-independent-audit/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-- generated xml file: <local-proof>/final-junit.xml -
-======================== 15 passed, 1 warning in 29.43s ========================
+- generated xml file: <本机复验目录>/clawhunt_jobs/2257-calibration-run-records/delivery-55612-20261205/internal-verification/complete-with-portable.xml -
+======================= 18 passed, 2 warnings in 17.71s ========================

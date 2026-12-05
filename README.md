@@ -38,6 +38,12 @@
 
 ## Mac 复验
 
+### 快速验收
+
+安装 `requirements.txt` 后执行 `python -m pytest -q test_portable_review.py`。三个 FastAPI TestClient 用例使用虚构身份和本地替身，可复查无服务令牌的 401、缺失或空白说明的 422，以及取件签发只生成一次针对当前运行与报告的审计写入。快速测试无需额外的数据库或对象存储程序。下面的完整复验还检查真实事务提交、对象签名往返和迁移。
+
+### 完整复验
+
 需要 Python 3.11+、PostgreSQL 16 命令行工具、OpenSSL、SeaweedFS 4.56。测试在独立 PostgreSQL Unix socket、回环 FastAPI HTTP 和回环真实 HTTPS S3 上运行。IAM 和报告内容使用虚构夹具。
 
 ```sh
